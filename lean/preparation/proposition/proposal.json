@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "White and Whiteley conjectured that, in each fixed dimension d, the pure condition\ndetermines a minimallyd-rigid graph [26, Remark 3, pp. 504–505].",
+      "id": "purereconstruction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 1 ≤ d → d+1 ≤ n → ∀ G H : SimpleGraph (Fin n),\n    minimalRigid d G → minimalRigid d H → samePure d G H → G = H",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4951273b4ed92e214f3d0943cab04b2ea422c37f",
+  "reading": {
+    "en": {
+      "contribution": "Common anchor factors allow the comparison without division at singular placements.",
+      "credit": "White and Whiteley proposed the question. Dubin and Peled prove the weak saturation case.",
+      "motivation": "The question asks whether a polynomial invariant recovers every edge of the labelled graph.",
+      "statement": "If the two resulting determinants agree up to one fixed sign for every choice of the vertex and auxiliary coordinates, must the graphs coincide?",
+      "title": "Does the pure condition determine a minimally rigid graph"
+    },
+    "zh": {
+      "contribution": "利用公共锚点因子比较行列式，避免在奇异实现上作除法。",
+      "credit": "White 和 Whiteley 提出猜想，Dubin 和 Peled 证明了弱饱和特例。",
+      "motivation": "该猜想询问多项式不变量能否恢复带标号图的每一条边。",
+      "statement": "若存在一个固定符号，使两个增广矩阵的行列式对所有顶点和辅助点的坐标取值都相差该符号，两图是否必然相同？",
+      "title": "纯条件能否确定极小刚性图"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FF2-PureConditionDeterminesMinimalRigidGraph",
+  "review_scope": {
+    "boundary_cases": "In dimension one the determinant of a tree is the anchor factor times the product of edge differences up to sign.",
+    "correspondence": {
+      "conclusion": "If the two resulting determinants agree up to one fixed sign for every choice of the vertex and auxiliary coordinates, must the graphs coincide?",
+      "correspondence": "Polynomial identity over the reals is equivalent to agreement at all assignments. For shared anchors the same nonzero polynomial factor cancels in the polynomial ring. Row permutations contribute a constant sign.",
+      "definitions": "Fix $d\\ge1$ and $n\\ge d+1$. Two labelled simple graphs on the same $n$ vertices have $dn-\\binom{d+1}2$ edges each and full row rank of their rigidity matrices at all placements with coordinates algebraically independent over $\\mathbb Q$. Choose the same $d$ distinct ordered anchors. At anchor $i$ append $d-i+1$ rows for bars to auxiliary points, each row supported at that anchor with entries given by the anchor minus the auxiliary point.",
+      "hypotheses": "Minimal rigidity is generic full row rank at the prescribed edge count.",
+      "reviewer": "site-review-fs3dGW61qRGTrDqAY89ooGestYTzgwR03YHl94hOoC8",
+      "scope": "p. 14, White and Whiteley general conjecture",
+      "source_statement": "White and Whiteley conjectured that, in each fixed dimension d, the pure condition\ndetermines a minimallyd-rigid graph [26, Remark 3, pp. 504–505]."
+    },
+    "dependencies": "Rigidity matrices, finite equivalences and real determinants.",
+    "domains": "Labelled graphs on the same vertex set in a fixed positive dimension.",
+    "nonvacuity": "A simplex compared to itself with identical ordering gives equality.",
+    "preparer": "site-publication-4951273b4ed92e214f3d0943cab04b2ea422c37f",
+    "reviewer": "site-review-fs3dGW61qRGTrDqAY89ooGestYTzgwR03YHl94hOoC8",
+    "source_sha256": "4114fb2ddf4a63e45ee7b24a2abba4c9ced5518b5884736420d3730e9b29363e",
+    "target_digest": "f4b4c596e819e1f5479f509f14c6fdec0afddea9e15cd2cac47ae3f8f6507376"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Neil L. White",
+      "Walter Whiteley"
+    ],
+    "locator": "p. 14, White and Whiteley general conjecture",
+    "path": "README.md",
+    "prior_credit": "White and Whiteley proposed the question. Dubin and Peled prove the weak saturation case.",
+    "revision": "4951273b4ed92e214f3d0943cab04b2ea422c37f",
+    "sha256": "4114fb2ddf4a63e45ee7b24a2abba4c9ced5518b5884736420d3730e9b29363e"
+  },
+  "source_digest": "4114fb2ddf4a63e45ee7b24a2abba4c9ced5518b5884736420d3730e9b29363e",
+  "sources": {
+    "README.md": {
+      "sha256": "4114fb2ddf4a63e45ee7b24a2abba4c9ced5518b5884736420d3730e9b29363e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef genericPlacement {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  AlgebraicIndependent ℚ (fun z : Fin n × Fin d => p z.1 z.2)\n\ndef minimalRigid {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) : Prop :=\n  G.edgeSet.ncard = d*n - Nat.choose (d+1) 2 ∧\n  ∀ p : Fin n → Fin d → ℝ, genericPlacement p → rankRigid G p\n\nabbrev Bar (d : ℕ) := {ij : Fin d × Fin d // ij.1 ≤ ij.2}\n\nabbrev TiedRow {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) :=\n  {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} ⊕ Bar d\n\nnoncomputable def tiedDet {n d : ℕ} (G : SimpleGraph (Fin n))\n    (a : Fin d ↪ Fin n) (ord : Fin n × Fin d ≃ TiedRow d G)\n    (p : Fin n → Fin d → ℝ) (x : Bar d → Fin d → ℝ) : ℝ :=\n  Matrix.det (fun i z : Fin n × Fin d =>\n    match ord i with\n    | .inl e => rigidityMatrix G p e z\n    | .inr b => if z.1 = a b.val.1 then p z.1 z.2 - x b z.2 else 0)\n\ndef samePure {n : ℕ} (d : ℕ) (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ (a : Fin d ↪ Fin n) (g : Fin n × Fin d ≃ TiedRow d G)\n    (h : Fin n × Fin d ≃ TiedRow d H) (s : ℝ), (s = 1 ∨ s = -1) ∧\n    ∀ p x, tiedDet G a g p x = s * tiedDet H a h p x\n\ndef wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 1 ≤ d → d+1 ≤ n → ∀ G H : SimpleGraph (Fin n),\n    minimalRigid d G → minimalRigid d H → samePure d G H → G = H",
+    "state": "preparing",
+    "target_digest": "f4b4c596e819e1f5479f509f14c6fdec0afddea9e15cd2cac47ae3f8f6507376"
+  },
+  "target_id": "proposition"
+}
