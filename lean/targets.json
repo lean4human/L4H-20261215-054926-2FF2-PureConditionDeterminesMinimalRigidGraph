@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FF2-PureConditionDeterminesMinimalRigidGraph",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f4b4c596e819e1f5479f509f14c6fdec0afddea9e15cd2cac47ae3f8f6507376",
+      "source": {
+        "revision": "4951273b4ed92e214f3d0943cab04b2ea422c37f",
+        "path": "README.md",
+        "sha256": "4114fb2ddf4a63e45ee7b24a2abba4c9ced5518b5884736420d3730e9b29363e",
+        "authors": [
+          "Neil L. White",
+          "Walter Whiteley"
+        ],
+        "locator": "p. 14, White and Whiteley general conjecture",
+        "prior_credit": "White and Whiteley proposed the question. Dubin and Peled prove the weak saturation case."
+      },
+      "reading": {
+        "en": {
+          "statement": "If the two resulting determinants agree up to one fixed sign for every choice of the vertex and auxiliary coordinates, must the graphs coincide?",
+          "title": "Does the pure condition determine a minimally rigid graph",
+          "value": "The question asks whether a polynomial invariant recovers every edge of the labelled graph."
+        },
+        "zh": {
+          "statement": "若存在一个固定符号，使两个增广矩阵的行列式对所有顶点和辅助点的坐标取值都相差该符号，两图是否必然相同？",
+          "title": "纯条件能否确定极小刚性图",
+          "value": "该猜想询问多项式不变量能否恢复带标号图的每一条边。"
+        }
+      }
+    }
+  }
 }
