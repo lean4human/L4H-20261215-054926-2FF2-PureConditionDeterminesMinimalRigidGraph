@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At simplex order minimality fixes the complete graph, so this case is automatic.",
+      "clause": "purereconstruction",
+      "conclusion": "The sought conclusion is equality of the underlying labelled simple graphs when their pure conditions agree.",
+      "definitions": "The comparison uses the same anchor and auxiliary variables in both tied determinants, with one overall sign.",
+      "dependencies": "The complete anchor factor cancels as a nonzero polynomial. Theorem 1.4 only derives injectivity within the weakly saturated subclass.",
+      "hypotheses": "Both graphs must be minimally rigid and belong to the same dimension and labelled vertex set.",
+      "nonvacuity": "The minimal rigid complete simplex has a nonzero tied determinant for generic positions and auxiliary coordinates.",
+      "quantifiers": "The dimension and common labelled order are arbitrary in the full-rank range, and both competing graphs are universally quantified.",
+      "scope_and_credit": "Page fourteen attributes the general reconstruction conjecture to White and Whiteley, Remark 3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e63af3676bca1b129a84d2ae1e44b75d6883ea03a4c85c2a5b625b4e1473599b",
+  "repository": "lean4human/L4H-20261215-054926-2FF2-PureConditionDeterminesMinimalRigidGraph",
+  "reviewer_operation": "site-review-fs3dGW61qRGTrDqAY89ooGestYTzgwR03YHl94hOoC8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The dimension and common labelled order are arbitrary in the full-rank range, and both competing graphs are universally quantified. The sought conclusion is equality of the underlying labelled simple graphs when their pure conditions agree. The complete anchor factor cancels as a nonzero polynomial. Theorem 1.4 only derives injectivity within the weakly saturated subclass. Page fourteen attributes the general reconstruction conjecture to White and Whiteley, Remark 3.",
+  "source_digest": "4114fb2ddf4a63e45ee7b24a2abba4c9ced5518b5884736420d3730e9b29363e",
+  "target_id": "proposition"
+}
