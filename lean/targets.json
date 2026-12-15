@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f4b4c596e819e1f5479f509f14c6fdec0afddea9e15cd2cac47ae3f8f6507376",
-      "source": {
-        "revision": "4951273b4ed92e214f3d0943cab04b2ea422c37f",
-        "path": "README.md",
-        "sha256": "4114fb2ddf4a63e45ee7b24a2abba4c9ced5518b5884736420d3730e9b29363e",
-        "authors": [
-          "Neil L. White",
-          "Walter Whiteley"
-        ],
-        "locator": "p. 14, White and Whiteley general conjecture",
-        "prior_credit": "White and Whiteley proposed the question. Dubin and Peled prove the weak saturation case."
-      },
       "reading": {
         "en": {
           "statement": "If the two resulting determinants agree up to one fixed sign for every choice of the vertex and auxiliary coordinates, must the graphs coincide?",
@@ -36,7 +23,44 @@
           "title": "纯条件能否确定极小刚性图",
           "value": "该猜想询问多项式不变量能否恢复带标号图的每一条边。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "In dimension one the determinant of a tree is the anchor factor times the product of edge differences up to sign.",
+        "correspondence": {
+          "conclusion": "If the two resulting determinants agree up to one fixed sign for every choice of the vertex and auxiliary coordinates, must the graphs coincide?",
+          "correspondence": "Polynomial identity over the reals is equivalent to agreement at all assignments. For shared anchors the same nonzero polynomial factor cancels in the polynomial ring. Row permutations contribute a constant sign.",
+          "definitions": "Fix $d\\ge1$ and $n\\ge d+1$. Two labelled simple graphs on the same $n$ vertices have $dn-\\binom{d+1}2$ edges each and full row rank of their rigidity matrices at all placements with coordinates algebraically independent over $\\mathbb Q$. Choose the same $d$ distinct ordered anchors. At anchor $i$ append $d-i+1$ rows for bars to auxiliary points, each row supported at that anchor with entries given by the anchor minus the auxiliary point.",
+          "hypotheses": "Minimal rigidity is generic full row rank at the prescribed edge count.",
+          "reviewer": "site-review-fs3dGW61qRGTrDqAY89ooGestYTzgwR03YHl94hOoC8",
+          "scope": "p. 14, White and Whiteley general conjecture",
+          "source_statement": "White and Whiteley conjectured that, in each fixed dimension d, the pure condition\ndetermines a minimallyd-rigid graph [26, Remark 3, pp. 504–505]."
+        },
+        "dependencies": "Rigidity matrices, finite equivalences and real determinants.",
+        "domains": "Labelled graphs on the same vertex set in a fixed positive dimension.",
+        "evidence": {
+          "audit_sha256": "66ac1e780d56a522197f24625a7459397422d946ca7156e854a26fa6127f5c4b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e63af3676bca1b129a84d2ae1e44b75d6883ea03a4c85c2a5b625b4e1473599b"
+        },
+        "nonvacuity": "A simplex compared to itself with identical ordering gives equality.",
+        "preparer": "site-publication-4951273b4ed92e214f3d0943cab04b2ea422c37f",
+        "reviewer": "site-review-fs3dGW61qRGTrDqAY89ooGestYTzgwR03YHl94hOoC8",
+        "source_sha256": "4114fb2ddf4a63e45ee7b24a2abba4c9ced5518b5884736420d3730e9b29363e",
+        "target_digest": "f4b4c596e819e1f5479f509f14c6fdec0afddea9e15cd2cac47ae3f8f6507376"
+      },
+      "source": {
+        "authors": [
+          "Neil L. White",
+          "Walter Whiteley"
+        ],
+        "locator": "p. 14, White and Whiteley general conjecture",
+        "path": "README.md",
+        "prior_credit": "White and Whiteley proposed the question. Dubin and Peled prove the weak saturation case.",
+        "revision": "4951273b4ed92e214f3d0943cab04b2ea422c37f",
+        "sha256": "4114fb2ddf4a63e45ee7b24a2abba4c9ced5518b5884736420d3730e9b29363e"
+      },
+      "state": "ready",
+      "target_digest": "f4b4c596e819e1f5479f509f14c6fdec0afddea9e15cd2cac47ae3f8f6507376"
     }
   }
 }
